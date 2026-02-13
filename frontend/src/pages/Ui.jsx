@@ -14,19 +14,19 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 relative px-4">
+    <div className="min-h-screen bg-stone-50 relative px-4">
 
       <div className="absolute top-4 right-4 z-50">
         <LogoutButton />
       </div>
 
-     
+
       <div className="flex items-center justify-center min-h-screen">
-        <div className="bg-white w-full max-w-md p-6 rounded-2xl shadow-2xl">
+        <div className="bg-white w-full max-w-md p-6 rounded-2xl shadow-xl border border-stone-100">
 
           <div className="flex items-center justify-center gap-2 mb-6">
-            <LinkIcon className="text-indigo-600" />
-            <h1 className="text-2xl font-bold text-gray-800">
+            <LinkIcon className="text-orange-600" />
+            <h1 className="text-2xl font-bold text-stone-800">
               URL Shortener
             </h1>
           </div>
@@ -34,8 +34,8 @@ const Dashboard = () => {
           <UrlForm onShortened={setShortUrl} />
 
           {shortUrl && (
-            <div className="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg animate-fadeIn">
-              <p className="text-xs uppercase text-green-700 font-semibold">
+            <div className="mt-6 p-4 bg-stone-50 border border-stone-200 rounded-lg animate-fadeIn">
+              <p className="text-xs uppercase text-stone-500 font-semibold">
                 Your Short URL
               </p>
 
@@ -44,18 +44,17 @@ const Dashboard = () => {
                   href={shortUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 font-medium underline break-all hover:text-blue-800 transition"
+                  className="text-orange-600 font-medium underline break-all hover:text-orange-800 transition"
                 >
                   {shortUrl}
                 </a>
 
                 <button
                   onClick={copyToClipboard}
-                  className={`flex items-center gap-1 text-sm px-3 py-1.5 rounded transition ${
-                    copied
-                      ? "bg-green-600 text-white"
-                      : "bg-indigo-600 text-white hover:bg-indigo-700"
-                  }`}
+                  className={`flex items-center gap-1 text-sm px-3 py-1.5 rounded transition ${copied
+                      ? "bg-emerald-600 text-white"
+                      : "bg-stone-800 text-stone-50 hover:bg-stone-900"
+                    }`}
                 >
                   {copied ? <Check size={16} /> : <Copy size={16} />}
                   {copied ? "Copied" : "Copy"}

@@ -14,7 +14,7 @@ const UrlForm = ({ onShortened }) => {
     try {
       const res = await API.post("/api/url/shorten", {
         originalUrl: originalUrl,
-  expiryDays: 5
+        expiryDays: 5
       });
 
       onShortened(res.data.shortUrl);
@@ -31,7 +31,7 @@ const UrlForm = ({ onShortened }) => {
       <input
         type="url"
         placeholder="Paste your long URL here..."
-        className="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-blue-500"
+        className="w-full px-4 py-2 border border-stone-200 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-400 placeholder-stone-400"
         value={originalUrl}
         onChange={(e) => setOriginalUrl(e.target.value)}
         required
@@ -43,7 +43,7 @@ const UrlForm = ({ onShortened }) => {
 
       <button
         disabled={loading}
-        className="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 disabled:opacity-50"
+        className="w-full bg-stone-800 text-white py-2 rounded-md hover:bg-stone-900 disabled:opacity-50 transition"
       >
         {loading ? "Shortening..." : "Shorten URL"}
       </button>

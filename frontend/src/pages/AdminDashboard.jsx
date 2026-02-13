@@ -20,11 +20,11 @@ const AdminDashboard = () => {
         }
 
         const res = await API.get("/api/analytics");
-        console.log("Analytics response:", res.data);  
+        console.log("Analytics response:", res.data);
         setUrls(res.data?.urls || []);
       } catch (err) {
         console.error("Error fetching analytics:", err);
-        console.error("Error details:", err.response); 
+        console.error("Error details:", err.response);
         setError(err.response?.data?.error || err.response?.data?.message || "Failed to load analytics");
       } finally {
         setLoading(false);
@@ -36,15 +36,15 @@ const AdminDashboard = () => {
 
   const handleLogout = async () => {
     try {
-       
+
       await API.post("/api/auth/logout");
     } catch (error) {
       console.error("Logout error:", error);
     } finally {
-     
+
       localStorage.removeItem("token");
       localStorage.removeItem("user");
-      
+
       navigate("/");
     }
   };
@@ -75,7 +75,7 @@ const AdminDashboard = () => {
     return (
       <div className="min-h-screen bg-gray-50 p-6">
         <div className="container mx-auto">
-       
+
           <div className="flex justify-between items-center mb-8">
             <h1 className="text-3xl font-bold">Admin Analytics Dashboard</h1>
             <button
@@ -86,7 +86,7 @@ const AdminDashboard = () => {
               Logout
             </button>
           </div>
-          
+
           <div className="text-center py-16 bg-white rounded-lg shadow">
             <p className="text-xl text-gray-600">No URLs created yet.</p>
           </div>
@@ -96,17 +96,17 @@ const AdminDashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-stone-50 p-6">
       <div className="container mx-auto">
-     
+
         <div className="flex justify-between items-center mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-gray-800">Admin Analytics Dashboard</h1>
-            <p className="text-gray-600 mt-1">Monitor all shortened URLs and their performance</p>
+            <h1 className="text-3xl font-bold text-stone-800">Admin Analytics Dashboard</h1>
+            <p className="text-stone-500 mt-1">Monitor all shortened URLs and their performance</p>
           </div>
           <button
             onClick={handleLogout}
-            className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition shadow-md"
+            className="flex items-center gap-2 px-4 py-2 bg-stone-200 text-stone-700 rounded-lg hover:bg-stone-300 transition shadow-sm font-medium"
           >
             <LogOut size={18} />
             Logout
@@ -114,10 +114,10 @@ const AdminDashboard = () => {
         </div>
 
         {/* Table */}
-        <div className="bg-white rounded-lg shadow-md overflow-hidden">
+        <div className="bg-white rounded-lg shadow-sm border border-stone-200 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="min-w-full">
-              <thead className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+              <thead className="bg-stone-100 text-stone-700 border-b border-stone-200">
                 <tr>
                   <th className="py-3 px-4 text-left font-semibold">Original URL</th>
                   <th className="py-3 px-4 text-left font-semibold">Short URL</th>
@@ -125,31 +125,30 @@ const AdminDashboard = () => {
                   <th className="py-3 px-4 text-center font-semibold">Expires At</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200">
+              <tbody className="divide-y divide-stone-100">
                 {urls.map((url, index) => (
-                  <tr 
+                  <tr
                     key={url._id}
-                    className={`hover:bg-gray-50 transition ${
-                      index % 2 === 0 ? 'bg-white' : 'bg-gray-50/50'
-                    }`}
+                    className={`hover:bg-stone-50 transition ${index % 2 === 0 ? 'bg-white' : 'bg-stone-50/30'
+                      }`}
                   >
-                    <td className="py-3 px-4 text-sm text-gray-700 max-w-xs truncate" title={url.originalUrl}>
+                    <td className="py-3 px-4 text-sm text-stone-700 max-w-xs truncate" title={url.originalUrl}>
                       {url.originalUrl}
                     </td>
                     <td className="py-3 px-4 text-sm">
-                      <code className="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">
+                      <code className="bg-orange-100 text-orange-800 px-2 py-1 rounded text-xs border border-orange-200">
                         localhost:5000/{url.shortUrl}
                       </code>
                     </td>
                     <td className="py-3 px-4 text-center">
-                      <span className="inline-flex items-center justify-center bg-green-100 text-green-800 font-semibold px-3 py-1 rounded-full text-sm">
+                      <span className="inline-flex items-center justify-center bg-emerald-100 text-emerald-800 font-semibold px-3 py-1 rounded-full text-sm">
                         {url.clickCount}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-center text-sm text-gray-600">
+                    <td className="py-3 px-4 text-center text-sm text-stone-500">
                       {url.expiresAt
                         ? new Date(url.expiresAt).toLocaleDateString()
-                        : <span className="text-gray-400 italic">Never</span>}
+                        : <span className="text-stone-300 italic">Never</span>}
                     </td>
                   </tr>
                 ))}
